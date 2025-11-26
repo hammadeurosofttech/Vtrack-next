@@ -1,0 +1,1173 @@
+/* Active page background */
+.ant-pagination .ant-pagination-item-active {
+   color: #00B56C;
+  border-color: #00B56C;
+
+  color: black !important;
+}
+
+/* Hover effect on page items */
+.ant-pagination .ant-pagination-item:hover {
+  color: #00B56C;
+  border-color: #00B56C;
+
+  color: black !important;
+}
+
+/* Hover effect on active page */
+.ant-pagination .ant-pagination-item-active:hover,
+.ant-pagination-item-active a {
+  color: #00B56C;
+  border-color: #00B56C;
+
+ color: black !important;
+}
+
+/* Arrow buttons*/
+.ant-pagination .ant-pagination-prev:hover .ant-pagination-item-link,
+.ant-pagination .ant-pagination-next:hover .ant-pagination-item-link {
+  color: white;  
+  border-color: #00B56C;
+
+}
+
+/* Ellipsis "..." button */
+.ant-pagination .ant-pagination-item-ellipsis {
+  color: #00B56C;
+}
+
+
+.fc-daygrid-day-frame.fc-scrollgrid-sync-inner .fc-daygrid-day-events {
+  margin-top: 52px;
+  /* Adjust this value as needed */
+  margin: 52px 10px 0 10px;
+}
+
+/* Apply border-radius to the events */
+.fc .fc-daygrid-event-harness {
+  border-radius: 80px;
+  /* Adjust this value to your preference */
+  /* Optional: You can add a box shadow for a more lifted effect */
+}
+
+/* If you want to add a border radius to the background of the day cell as well */
+.fc .fc-daygrid-day-frame {
+  border-radius: 80px;
+  /* Adjust the radius for the day cell */
+}
+
+.fc,
+.fc-media-screen,
+.fc-direction-ltr,
+.fc-theme-standard,
+.fc-view-harness,
+.fc-view-harness-active {
+  height: 780px;
+}
+
+/* /////////////////////////////// */
+.MuiPickersDatePickerRoot-toolbar {
+  align-items: flex-start !important;
+  flex-direction: column !important;
+  background-color: #00b56c !important;
+}
+
+.MuiPickersDay-daySelected {
+  color: #fff !important;
+  font-weight: 500 !important;
+  background-color: #00b56c !important;
+}
+
+.MuiFormHelperText-root.Mui-error {
+  color: #f44336;
+  display: none;
+}
+
+.MuiInput-underline:after {
+  right: 0;
+  bottom: 0;
+  content: "";
+  position: absolute;
+  transform: scaleX(0);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1) 0ms;
+  border-bottom: 1px solid #8a8c94 !important;
+  pointer-events: none;
+}
+
+/* p.MuiTypography-root.MuiTypography-body2.MuiTypography-colorInherit {
+  color: #3b413f;
+} */
+
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+  background-color: rgb(227, 224, 224);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #29303b;
+  border-radius: 7px;
+}
+
+#bg_hover_select_vehicle {
+  font-weight: 600;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  margin-left: 3%;
+  padding: 2% 3%;
+}
+
+#bg_hover_select_vehicle:hover {
+  background-color: #00b56c;
+  color: white;
+  font-weight: 600;
+  width: 100%;
+  padding-top: 2%;
+  padding-bottom: 2%;
+}
+
+#select_slider {
+  font-weight: 600;
+}
+
+#select_slider:hover {
+  background-color: #00b56c;
+  color: white;
+}
+
+/* Handle on hover */
+/* .Select_box::-webkit-scrollbar-thumb:hover {
+  background: #00b56c;
+} */
+
+.leaflet-touch .leaflet-bar a {
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  color: #00b56c;
+}
+
+input[type="checkbox"]:hover {
+  outline: 1px auto #00b56c;
+  cursor: pointer;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: #d3d3d3 !important;
+  outline: #00b56c;
+}
+
+.MuiOutlinedInput-notchedOutline:hover {
+  /* border-width: 1px !important; */
+  border: #00b56c !important;
+}
+
+.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #00b56c !important;
+}
+
+#select_slider {
+  padding-top: 5%;
+  padding-bottom: 5%;
+  padding-left: 4%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.main_journey {
+  height: 93vh;
+}
+
+.journey_heading {
+  height: 4vh;
+}
+
+.select_box_journey {
+  height: 6vh;
+  align-items: center;
+  gap: 10px;
+}
+
+.journey_sidebar {
+  height: 83vh;
+}
+
+.journey_sidebar_text {
+  height: 3vh;
+}
+
+.journey_heading {
+  height: 4vh;
+}
+
+#trips_handle {
+  height: 80vh;
+}
+
+.journey_map {
+  height: 83vh;
+}
+
+@media (max-width: 1900px) and (min-width: 1570px) {
+  .select_box_journey {
+    height: 7vh;
+    margin-top: -1%;
+    align-items: center;
+  }
+
+  .journey_heading {
+    height: 7vh;
+  }
+
+  .select_box_column {
+    grid-column: 2 span;
+    width: 90%;
+  }
+
+  .period_select {
+    grid-column: 2 span;
+  }
+
+  .trips_journey {
+    grid-column: 2 span;
+    width: 57%;
+  }
+
+  .journey_map {
+    grid-column: 3 span;
+    margin-left: -13.4%;
+  }
+
+  .journey_replay_harsh_child {
+    grid-column: 1 span;
+  }
+
+  .journey_replay_harsh {
+    grid-column: 2 span;
+  }
+
+  .journey_replay_harsh_acce {
+    grid-column: 1 span;
+  }
+
+  .stop_journey {
+    grid-column: 3 span;
+  }
+
+  .journey_replay_slider {
+    grid-column: 5 span;
+  }
+
+  .journey_replay_center_box {
+    left: -1%;
+    /*  right: 10%; */
+  }
+
+  .main_journey {
+    height: 93vh !important;
+    overflow: hidden;
+  }
+
+  .journey_sidebar_text {
+    height: 3vh;
+  }
+
+  .journey_heading {
+    height: 6vh;
+  }
+
+  #trips_handle {
+    height: 78vh;
+  }
+
+  .journey_map {
+    height: 81vh;
+  }
+}
+
+@media (max-width: 1571px) and (min-width: 1484px) {
+  .select_box_column {
+    grid-column: 2 span;
+  }
+
+  .period_select {
+    grid-column: 3 span;
+  }
+
+  .select_box_journey {
+    height: 8vh;
+    align-items: center;
+  }
+
+  .trips_journey {
+    grid-column: 2 span;
+    width: 63%;
+  }
+
+  .journey_map {
+    grid-column: 3 span;
+    margin-left: -11.6%;
+  }
+
+  .journey_replay_harsh_child {
+    grid-column: 1 span;
+  }
+
+  .journey_replay_harsh {
+    grid-column: 2 span;
+  }
+
+  .journey_replay_harsh_acce {
+    grid-column: 1 span;
+  }
+
+  .stop_journey {
+    grid-column: 3 span;
+  }
+
+  .journey_heading {
+    height: 6vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 1485px) and (min-width: 1300px) {
+  .journey_heading {
+    height: 6vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .select_box_column {
+    grid-column: 2 span;
+  }
+
+  .period_select {
+    grid-column: 3 span;
+  }
+
+  .select_box_journey {
+    height: 8vh;
+    align-items: center;
+  }
+
+  .trips_journey {
+    grid-column: 2 span;
+    width: 75%;
+  }
+
+  .journey_map {
+    grid-column: 3 span;
+    margin-left: -7.7%;
+  }
+
+  .journey_replay_harsh_child {
+    grid-column: 1 span;
+    margin-left: -18%;
+  }
+
+  .journey_replay_harsh {
+    grid-column: 1 span;
+  }
+
+  .journey_replay_harsh_acce {
+    grid-column: 2 span;
+  }
+
+  .stop_journey {
+    grid-column: 3 span;
+  }
+
+  .journey_replay_slider {
+    grid-column: 6 span;
+  }
+
+  .journey_replay_center_box {
+    left: -6%;
+    right: 20%;
+  }
+}
+
+@media (max-width: 1301px) and (min-width: 1199px) {
+  .select_box_column {
+    grid-column: 2 span;
+  }
+
+  .period_select {
+    grid-column: 3 span;
+  }
+
+  .journey_replay_slider_res {
+    grid-column: 9 span;
+  }
+
+  .select_journey_speed {
+    grid-column: 3 span;
+  }
+
+  #today_journey {
+    margin-left: 6% !important;
+  }
+
+  #custom_journey {
+    margin-left: -1.4rem !important;
+  }
+
+  .select_box_journey {
+    height: 8vh;
+    align-items: center;
+    display: grid;
+    gap: 0 !important;
+  }
+
+  .trips_journey {
+    grid-column: 2 span;
+    width: 79%;
+  }
+
+  .journey_map {
+    grid-column: 3 span;
+    margin-left: -6.8%;
+  }
+
+  .journey_heading {
+    height: 6vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .journey_sidebar_text {
+    height: 4vh;
+  }
+
+  .stop_journey {
+    grid-column: 3 span;
+  }
+
+  .stop_details_time {
+    grid-column: 7 span;
+  }
+
+  .journey_replay_slider {
+    grid-column: 12 span;
+  }
+
+  .journey_replay_center_box {
+    left: 20% !important;
+    right: 25% !important;
+    margin-left: -10%;
+    top: 65% !important;
+  }
+
+  #trips_handle {
+    height: 73vh;
+    overflow-y: scroll;
+  }
+
+  /* #map {
+    height: 78vh;
+  } */
+  #map {
+    width: 100%;
+    height: 100vh;
+    /* or a specific height if needed */
+    position: relative;
+    /* Make sure it's not positioned off-screen */
+  }
+
+  .journey_replay_harsh_child {
+    grid-column: 1 span;
+    margin-left: -22%;
+  }
+
+  .journey_replay_harsh {
+    grid-column: 1 span;
+  }
+
+  .journey_replay_harsh_acce {
+    grid-column: 2 span;
+  }
+
+  .stop_journey {
+    grid-column: 4 span;
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 1048px) {
+  .select_box_journey {
+    height: 7vh;
+  }
+
+  .show_zone_journey_replay {
+    position: absolute;
+    top: 3%;
+  }
+
+  .journey_replay_slider_res {
+    grid-column: 9 span;
+  }
+
+  .select_journey_speed {
+    grid-column: 3 span;
+  }
+
+  .journey_heading {
+    height: 6vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .select_box_column {
+    grid-column: 2 span;
+  }
+
+  .period_select {
+    grid-column: 3 span;
+  }
+
+  .stop_journey {
+    grid-column: 5 span;
+  }
+
+  .journey_replay_slider {
+    grid-column: 11 span;
+  }
+}
+
+@media (max-width: 1049px) and (min-width: 769px) and (max-height: 650px) {
+  .show_zone_journey_replay {
+    position: absolute;
+    top: 3%;
+  }
+
+  .journey_replay_center_box {
+    position: absolute;
+    bottom: 3% !important;
+    top: 75% !important;
+  }
+
+  #speed_meter {
+    position: absolute;
+    top: 34% !important;
+    /* left: 5%; */
+    right: 6% !important;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .select_box_column {
+    margin: 0% 4% !important;
+  }
+
+  .select_box_journey {
+    height: 10vh;
+    align-items: center;
+  }
+
+  .period_select {
+    grid-column: 3 span;
+  }
+
+  .journey_sidebar_text {
+    height: 5vh;
+  }
+
+  .stop_journey {
+    grid-column: 5 span;
+  }
+
+  .stop_details_time {
+    grid-column: 7 span;
+  }
+
+  .journey_replay_slider {
+    grid-column: 12 span;
+  }
+
+  #trips_handle {
+    height: 90vh !important;
+    overflow-y: scroll;
+  }
+
+  #map {
+    height: 95vh !important;
+  }
+
+  .journey_replay_center_box {
+    bottom: 30% !important;
+  }
+
+  .select_box_journey {
+    height: auto;
+  }
+
+  .journey_replay_harsh_child {
+    grid-column: 2 span;
+  }
+
+  .journey_replay_harsh {
+    grid-column: 1 span;
+  }
+
+  .journey_replay_harsh_acce {
+    grid-column: 3 span;
+  }
+}
+
+@media (max-width: 1049px) and (min-width: 765px) {
+  .show_zone_journey_replay {
+    position: absolute;
+    top: 3%;
+  }
+
+  .journey_replay_center_box {
+    position: absolute;
+    top: 55%;
+    right: 0%;
+    /* margin-left: -20%; */
+  }
+
+  #speed_meter {
+    position: absolute;
+    top: 22%;
+    /*  left: 5%; */
+    right: 6% !important;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .select_box_column {
+    margin: 0% 4% !important;
+  }
+
+  .select_box_journey {
+    height: 10vh;
+    align-items: center;
+  }
+
+  .period_select {
+    grid-column: 3 span;
+  }
+
+  .journey_sidebar_text {
+    height: 5vh;
+  }
+
+  .journey_heading {
+    height: 5vh !important;
+    padding-top: -10% !important;
+    /* z-index: -9999 !important; */
+  }
+
+  .stop_journey {
+    grid-column: 5 span;
+  }
+
+  .stop_details_time {
+    grid-column: 8 span;
+  }
+
+  .journey_replay_slider {
+    grid-column: 12 span !important;
+  }
+
+  #trips_handle {
+    height: 63vh !important;
+    overflow-y: scroll;
+  }
+
+  #map {
+    height: 70vh;
+  }
+
+  .journey_replay_center_box {
+    bottom: 30% !important;
+  }
+
+  .select_box_journey {
+    height: auto;
+  }
+
+  .journey_replay_harsh_child {
+    grid-column: 2 span;
+  }
+
+  .journey_replay_harsh {
+    grid-column: 1 span;
+  }
+
+  .journey_replay_harsh_acce {
+    grid-column: 3 span;
+  }
+}
+
+@media (max-width: 766px) and (min-width: 610px) {
+  .select_box_column {
+    margin-top: 3%;
+  }
+
+  .search_btn_journey {
+    margin-left: 4% !important;
+  }
+
+  .select_box_column {
+    margin: 2% 2% !important;
+  }
+
+  #speed_meter {
+    position: absolute;
+    top: 22%;
+    /* left: 5%; */
+    right: 6% !important;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .select_box_journey {
+    height: 20vh;
+    align-items: center;
+  }
+
+  .period_select {
+    margin-left: 12%;
+    grid-column: 3 span;
+  }
+
+  .select_box_journey {
+    height: auto;
+  }
+
+  .journey_replay_harsh_child {
+    grid-column: 2 span;
+  }
+
+  .journey_replay_harsh {
+    grid-column: 2 span;
+  }
+
+  .journey_replay_harsh_acce {
+    grid-column: 2 span;
+  }
+
+  .journey_replay_slider {
+    grid-column: 12 span;
+  }
+
+  .journey_replay_center_box {
+    left: 20% !important;
+  }
+
+  #trips_handle {
+    height: 30vh;
+    overflow-y: scroll;
+  }
+
+  .journey_heading {
+    height: 5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) and (min-width: 319px) {
+  .journey_sidebar_text {
+    height: 5.5vh;
+  }
+
+  #yesterday_radio_button {
+    margin-left: -0.5% !important;
+  }
+
+  .select_box_column {
+    margin: 3% 2% !important;
+  }
+
+  .select_box_journey {
+    height: auto;
+    align-items: center;
+  }
+
+  .period_select {
+    grid-column: 6 span;
+    /* margin-left: 3%; */
+  }
+
+  .period_select_custom {
+    grid-column: 6 span;
+    display: flex;
+    justify-content: flex-start;
+    margin-left: -2%;
+  }
+
+  .journey_heading {
+    height: 5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #trips_handle {
+    height: 30vh;
+    overflow-y: scroll;
+  }
+
+  #speed_meter {
+    position: absolute;
+    top: 33% !important;
+    /* left: 5%; */
+    right: 8% !important;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .trip_address {
+    height: 12.5vh;
+    overflow-y: scroll;
+  }
+
+  .days_select {
+    margin-left: 4%;
+  }
+}
+
+@media (max-width: 320px) {
+  .journey_sidebar_text {
+    height: 5.5vh;
+  }
+
+  .play_pause_icon {
+    grid-column: 7 span;
+  }
+
+  .select_box_column {
+    margin: 3% 2% !important;
+  }
+
+  .select_box_journey {
+    height: auto;
+    align-items: center;
+  }
+
+  .period_select {
+    grid-column: 6 span;
+    /* margin-left: 3%; */
+  }
+
+  .period_select_custom {
+    grid-column: 6 span;
+    display: flex;
+    justify-content: flex-start;
+    margin-left: -2%;
+  }
+
+  .journey_heading {
+    height: 5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #trips_handle {
+    height: 30vh;
+    overflow-y: scroll;
+  }
+
+  #speed_meter {
+    position: absolute;
+    top: 31% !important;
+    /*   left: 5%; */
+    right: 8% !important;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .trip_address {
+    height: 7.5vh;
+    overflow-y: scroll;
+    margin-top: 2px !important;
+  }
+
+  .days_select {
+    margin-left: 4%;
+  }
+
+  .text_responsive {
+    font-size: 12px;
+  }
+
+  .stop_details_responsive {
+    grid-column: 11 span;
+  }
+
+  .stop_journey {
+    width: 75% !important;
+  }
+
+  .resposive_stop_details {
+    height: 14vh !important;
+    overflow-y: scroll !important;
+  }
+
+  .stop_details_time {
+    grid-column: 11 span;
+  }
+}
+
+.custom-table {
+  font-size: 16px; /* ✅ Bigger font like in your image */
+}
+
+.custom-table .ant-table {
+  border-radius: 8px;
+  text-align: center;
+
+}
+
+
+/* time picker working */
+/* Remove extra scroll space for hours and minutes */
+.custom-timepicker-dropdown .ant-picker-time-panel-column {
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Kill the pseudo-element causing extra space */
+.custom-timepicker-dropdown 
+  .ant-picker-time-panel-cell:last-child::after {
+  display: none !important;
+  content: none !important;
+}
+/* 🩶 Remove extra bottom space caused by ::after pseudo-element */
+.custom-timepicker-dropdown ul.ant-picker-time-panel-column::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Optional: also remove top pseudo element just in case */
+.custom-timepicker-dropdown 
+  .ant-picker-time-panel-cell:first-child::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* ✅ Make OK button green */
+.custom-timepicker-dropdown .ant-btn-primary {
+  background-color: #00b56c !important;
+  border-color: #00b56c !important;
+}
+
+.custom-timepicker-dropdown .ant-btn-primary:hover {
+  background-color: #029c5f !important;
+  border-color: #029c5f !important;
+}
+/*  */
+
+/* Move only the End Date calendar popup slightly to the left */
+.end-date-picker-popup {
+ /*  margin-right: 90px !important;  *//* 👈 Adjust value as needed */
+   transform: translate(1100px, 310px) !important;
+}
+
+/* .react-datepicker__month-container {
+  padding-left: 100px;
+} */
+.react-datepicker-popper {
+ margin-left: 25px;
+}
+.special-datepicker {
+  margin-right: 106px; /* adjust as needed */
+}
+
+
+.custom-table .ant-table-thead > tr > th {
+  background-color: #e2e8f0; /* #f0f2f5; */
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+}
+
+.custom-table-advsearch .ant-table-thead > tr > th {
+  background-color: #e2e8f0; /* #f0f2f5; */
+font-weight: bold;
+ font-size: 16px;
+  text-align: center;
+}
+
+.custom-table-advsearch .ant-table-tbody > tr > td {
+  
+ text-align: center;
+}
+
+
+.custom-table .ant-table-tbody > tr > td {
+  font-size: 1.1rem;
+  /*   font-weight: bold; */
+  text-align: center;
+  padding: 2px !important;
+line-height: 1.5rem;
+color: black;
+}
+
+.custom-table .ant-pagination {
+  font-size: 14px;
+}
+
+.fixed-height-table-preBooking {
+  min-height: 662px; /* ✅ Ensures fixed space even with few/no rows */
+  max-height: 400px;
+  min-width: 800px; 
+  max-width: fit-content;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+
+}
+
+.fixed-height-table {
+  min-height: 400px; /* ✅ Ensures fixed space even with few/no rows */
+  max-height: 400px;
+  min-width: 800px; 
+  max-width: fit-content;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+
+}
+
+/* Optional: ensure empty state or fewer rows still use space */
+.fixed-height-table .ant-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Optional: reduce vertical padding for tighter row layout */
+/* .fixed-height-table .ant-table-cell {
+  padding: 10px 12px;  
+  text-align: center;
+} */
+
+/* Modal Overlay and Content */
+.modal-overlay {
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.5);
+}
+.modal-content {
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .modal-content {
+    flex-direction: row;
+    min-width: 700px;
+  }
+}
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  width: 100%;
+  outline: none;
+  transition: border 0.2s;
+}
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+  border-color: #2563eb;
+}
+.modal-content label {
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 0.25rem;
+}
+.modal-content button[type="submit"] {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.modal-content button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+.modal-content .close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: #64748b;
+  cursor: pointer;
+  z-index: 10;
+}
+.modal-content .close-btn:focus {
+  outline: 2px solid #2563eb;
+}
+.modal-charges {
+  background: #fff;
+  border-radius: 0 0 1.25rem 1.25rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+  margin-top: 1rem;
+}
+@media (min-width: 768px) {
+  .modal-charges {
+    border-radius: 0 1.25rem 1.25rem 0;
+    margin-top: 0;
+    margin-left: 1rem;
+    position: static;
+    box-shadow: none;
+    padding: 2rem 1.5rem;
+  }
+}
+.modal-content h2, .modal-charges h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+.modal-content .grid {
+  gap: 1rem;
+}
+@media (max-width: 767px) {
+  .modal-content {
+    min-width: unset;
+    max-width: 98vw;
+    padding: 0.5rem;
+  }
+  .modal-charges {
+    padding: 1rem;
+  }
+}
+
+.ant-table-tbody > tr > td {
+  background: transparent !important;
+}
