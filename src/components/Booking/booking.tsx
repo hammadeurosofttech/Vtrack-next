@@ -39,24 +39,19 @@ import {
 } from "@/utils/API_CALLS";
 import { DeviceAttach } from "@/types/vehiclelistreports";
 import { pictureVideoDataOfVehicleT } from "@/types/videoType";
-import L from "leaflet"; // Moved to dynamic import to fix SSR
-import { useMap } from "react-leaflet"; // Moved to dynamic import
+import L from "leaflet";
+import { useMap } from "react-leaflet";
 import DatePicker from "react-datepicker";
 import { addWeeks, format } from "date-fns";
 import "react-datepicker/dist/react-datepicker.css";
 import CustomModal from "@/components/General/CustomModal";
-/* import { TimePicker } from "antd"; */
-import 'antd/dist/reset.css'; // ✅ For Ant Design v5
+import 'antd/dist/reset.css';
 import dayjs from "dayjs";
-import "dayjs/locale/en-gb"; // ensures 24-hour locale
+import "dayjs/locale/en-gb";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 dayjs.extend(customParseFormat);
 import { Modal, Backdrop, Fade, Box } from "@mui/material";
 import AdvanceSearch from "./AdvanceSearch";
-
-
-
-/////////////////
 
 
 
@@ -102,13 +97,8 @@ import { ClientSettings } from "@/types/clientSettings";
 import { redirect } from "next/navigation";
 import { onMessage } from "firebase/messaging";
 import { messaging } from "../../utils/firebaseConfig";
-// import { LoadScript } from "@react-google-maps/api";
-// import MapComponent from "@/app/Bookings/direction";
 import { calculateZoomCenter } from "@/utils/JourneyReplayFunctions";
-// import { usePlacesAutocomplete } from "./usePlaceAutoComplet";
 import AddressAutocomplete from "./AddressautoComplete";
-
-// const libraries: ("places")[] = ["places"];
 const BaseLayer = dynamic(
   () => import("react-leaflet").then((mod) => mod.LayersControl.BaseLayer),
   { ssr: false }
@@ -122,7 +112,6 @@ function Bookings() {
   useEffect(() => {
     setIsClient(true);
   }, []);
-  // const { BaseLayer } = LayersControl;
 
   const daysOptions = useMemo(() => [
     { value: "monday", label: "Mon" },
@@ -183,7 +172,6 @@ function Bookings() {
     address: "",
     lat: null,
     lng: null,
-    // lat: 24.89991082510067, lng: 67.10752562007359
   });
   const [destinationPoint, setDestination] = useState<{
     address: string | null;
@@ -193,7 +181,6 @@ function Bookings() {
     address: "",
     lat: null,
     lng: null,
-    // lat: 24.898568771127, lng: 67.11744062181613
   });
 
   const [previewAsset, setPreviewAsset] = useState<{ label: string; url: string } | null>(null);
@@ -212,7 +199,7 @@ function Bookings() {
       window.removeEventListener('keydown', hideOnEsc);
     };
   }, []);
-  //console.log("formdata",formdata);
+
   useEffect(() => {
     const handleSpacePress = (event: KeyboardEvent) => {
       if (event.code === "Space" || event.key === " ") {
@@ -220,7 +207,6 @@ function Bookings() {
         if (!isInputActive) {
           event.preventDefault();
           setModalOpen(true);
-          //  setFormData(defaultFormData);
           setFormData({
             ...defaultFormData,
             time: moment().tz(session.timezone).format("HH:mm"),
@@ -236,10 +222,8 @@ function Bookings() {
   }, [defaultFormData]);
   const [bookingUpdate, setUpdateBooking] = useState(null);
   const [category, setCategory] = useState<string>("both");
-  // const [selectedBooking, setSelectedBooking] = useState(null);
   const [copyBooking, setCopyBooking] = useState(false);
   const [pasteButton, setPasteButton] = useState(false);
-  //console.log("sssss",bookingUpdate);
   const [viewModal, setViewModal] = useState(false);
   const attachmentImageStyles = useMemo(() => ({
     width: "auto",
@@ -262,7 +246,6 @@ function Bookings() {
       ),
       onClick: () => {
         setCopyBooking(true);
-        //   setFormData(bookingUpdate)
       },
     },
 
@@ -371,18 +354,10 @@ function Bookings() {
         </span>
       ),
       onClick: () => {
-        // if (bookingUpdate) {
-        //   setViewEditForm(bookingUpdate as any);
-        //   const st = (bookingUpdate as any)?.status?.toString()?.toLowerCase();
-        //   setIsViewEditing(st !== "complete");
-        // }
         if (bookingUpdate?.status?.toString()?.toLowerCase() == "complete") {
           setViewModal(true);
-
-        }
-        else {
+        } else {
           setisEdit(true);
-          // seed pickup/destination and route for edit modal
           const bu: any = bookingUpdate as any;
           if (bu?.pickupPoint) setPickup(bu.pickupPoint);
           if (bu?.destinationPoint) setDestination(bu.destinationPoint);
@@ -390,11 +365,8 @@ function Bookings() {
           setFormData(bu);
           setupdatedFormData({_id:bu._id })
           setEditModal(true);
-          //setModalOpen(true); 
           setMenuVisible(false);
         }
-        // setViewModal(true);
-
       },
     },
   ];
@@ -412,20 +384,11 @@ function Bookings() {
 
   useEffect(() => {
     const handleClick = () => setMenuVisible(false);
-
-    // Attach listener
     document.addEventListener("click", handleClick);
-
-    // Cleanup on unmount
     return () => {
       document.removeEventListener("click", handleClick);
     };
   }, []);
-
-
-
-  // const [selectingField, setSelectingField] = useState<'pickup' | 'destination'>('pickup');
-  // const [googlemodal, setGoogleModal] = useState(false);
 
   const [mapcenter, setMapcenter] = useState<{
     lat: number | null;
@@ -474,12 +437,10 @@ function Bookings() {
       query: { clientId: session.clientId },
     }).then((resp: any) => {
       if (resp?.success) {
-        // Filter to show only parent bookings (multibooking=true, no parentId) or non-multibooking
         const parentBookings = resp.data.filter((booking: any) => {
           return booking.multiBooking == false;
         });
 
-        // console.log("parentBookings",parentBookings);
         setRawbookings(parentBookings);
         setMetaData({
           today: parentBookings.filter((i) => i.date.toString() === today.toString() && i.status.toString() == "pending").length,
@@ -515,7 +476,6 @@ function Bookings() {
 
   useEffect(() => {
     const unsubscribe = onMessage(messaging, (payload) => {
-      // Example: Show custom alert/toast
       if (payload?.notification) {
         if (payload?.notification.title?.includes("Driver")) {
           getdriverData();
@@ -578,8 +538,8 @@ function Bookings() {
           );
           const { distance, duration, Polyline } = await res.json();
           const formattedDuration = duration
-            .replace(/hours?/, "Hr")   // Replace hour/hours → Hr
-            .replace(/mins?/, "m")   // Replace min/mins → min
+            .replace(/hours?/, "Hr")
+            .replace(/mins?/, "m")
             .trim();
 
           setRouteCoords(Polyline);
@@ -602,8 +562,9 @@ function Bookings() {
     }
   }, [pickupPoint, destinationPoint]);
 
-  //console.log("rawbookings",rawbookings);
-  // Memoize columns to prevent re-creation on every render
+  // ============================================
+  // Table Columns
+  // ============================================
   const columns = useMemo(() => [
 
 
@@ -613,13 +574,11 @@ function Bookings() {
           type="checkbox"
           onChange={(e) => {
             if (e.target.checked) {
-              // Select all allocated bookings
               const allocatedIds = bookings
                 .filter((b) => b.status?.toLowerCase() === "allocated")
                 .map((b) => b._id);
               setSelectedBookingIds(allocatedIds);
             } else {
-              // Deselect all
               setSelectedBookingIds([]);
             }
           }}
@@ -768,68 +727,49 @@ function Bookings() {
         </Tooltip>
       ),
     },
-    /*   {
-        title: "Driver Notes",
-        dataIndex: "description",
-        key: "description",
-        width: 150, // Fixed width
-        ellipsis: {
-          showTitle: false,
-        },
-        render: (text) => (
-          <Tooltip placement="topLeft" title={text}>
-            {text}
-          </Tooltip>
-        ),
-      }, */
     {
       title: "Date Time",
       dataIndex: "datetime",
       key: "datetime",
-      width: 140, // Fixed width for date/time
+      width: 140,
     },
-
     {
       title: "Status",
       dataIndex: "status",
-      key: "status", // Key should match dataIndex for unique identification
-      width: 100, // Fixed width
+      key: "status",
+      width: 100,
       render: (status: any, record: any) => {
         let color;
         switch (status) {
-
           case "allocated":
-            color = "warning"; // Blue, indicates it's in the system/being processed
+            color = "warning";
             break;
           case "start":
-            color = "volcano"; // Orange/Red, indicates active movement
+            color = "volcano";
             break;
           case "arrived":
-            color = "cyan"; // Cyan, indicates arrival
+            color = "cyan";
             break;
           case "inTrip":
-            color = "geekblue"; // Blue, indicates trip in progress
+            color = "geekblue";
             break;
           case "approaching":
-            color = "purple"; // Purple, indicates nearing destination
+            color = "purple";
             break;
           case "complete":
-            color = "success"; // Green, indicates successful completion
+            color = "success";
             break;
-
           case "pending":
             color = "processing";
-            // color = "warning"; // Yellow, indicates waiting/not started yet
             break;
           case "pendingAccept":
-            color = "magenta"; // Magenta, indicates the task is delayed or encountering issues
+            color = "magenta";
             break;
           case "pendingStart":
-            color = "gold"; // Gold, indicates temporarily on hold or paused
+            color = "gold";
             break;
-
           default:
-            color = "default"; // Grey for unknown/unexpected status
+            color = "default";
         }
 
         if (status === "complete" && record.signature) {
@@ -840,10 +780,7 @@ function Bookings() {
                 <div className="flex flex-col items-center">
                   <span>{status}</span>
                   <Image
-                    src={
-                      record.signature
-                      // "https://vtracksolutions.s3.eu-west-2.amazonaws.com/images/signature.png"
-                    }
+                    src={record.signature}
                     alt="status"
                     className="mt-2 rounded-md"
                     width={120}
@@ -964,10 +901,7 @@ function Bookings() {
 
 
   useEffect(() => {
-    //console.log("outer");
     if (copyBooking && pasteButton) {
-      // console.log("inner");
-
       const { _id, refNo, client, ...remainingData } = bookingUpdate;
 
       setFormData({
@@ -1004,13 +938,16 @@ function Bookings() {
     let interval = setInterval(() => {
       setIsFirstTimeFetchedFromGraphQL((prev) => !prev);
       getdriverData();
-    }, fetchTimeoutGraphQL); // Runs every fetchTimeoutGraphQL seconds
+    }, fetchTimeoutGraphQL);
 
     return () => {
-      clearInterval(interval); // Clean up the interval on component unmount
+      clearInterval(interval);
     };
   }, [isOnline, session?.clientId]);
-  ///get vehicle data
+
+  // ============================================
+  // Get Vehicle Data
+  // ============================================
 
   useEffect(() => {
     async function dataFetchHandler() {
@@ -1050,7 +987,6 @@ function Bookings() {
 
       if (bounds.isValid()) {
         center = bounds.getCenter();
-        /*  setMapCoordinates(center); */
         setMapcenterToFly(center);
         const lats = updatedData.map((data) => data.gps.latitude);
         const lngs = updatedData.map((data) => data.gps.longitude);
@@ -1139,25 +1075,9 @@ function Bookings() {
     }
   }, [serviceOptions]);
 
-  // const handleInputChangeDriver = useCallback((e: any) => {
-  //   if (e?.value) {
-  //     let vehicle: string | undefined = vehicleList.find(
-  //       (i: DeviceAttach) => i.driverId == e.value
-  //     )?._id;
-
-  //     setFormData((prev) => ({
-  //       ...prev,
-  //       driverId: e.value,
-  //       vehicleId: vehicle
-  //         ? vehicle
-  //         : formdata.vehicleId
-  //           ? formdata.vehicleId
-  //           : null
-  //     }));
-  //   }
-  // }, [vehicleList, formdata.vehicleId]);
-
-
+  // ============================================
+  // Driver Change Handler
+  // ============================================
   const handleInputChangeDriver = useCallback((e: any) => {
   if (e?.value) {
     let vehicle: string | undefined = vehicleList.find(
@@ -1183,7 +1103,6 @@ function Bookings() {
           : null
                             }))
   } else {
-    // When deselecting driver
     setFormData((prev) => ({
       ...prev,
       driverId: null,
@@ -1216,12 +1135,7 @@ function Bookings() {
           id: bookingId
         });
 
-     // const data = await res.json();
-
       if (res.success) {
-        //  setPdfBase64(res.data.pdfData);  // <--- save PDF base64
-        //  setOpenModal(true);          // <--- open modal
-
         const byteCharacters = atob(res.data.pdfData);
       const byteNumbers = Array.from(byteCharacters, char => char.charCodeAt(0));
       const byteArray = new Uint8Array(byteNumbers);
@@ -1239,33 +1153,9 @@ function Bookings() {
     }
   };
 
-
-  /*  const optionsCitys: any = useMemo(() =>
-     query != ""
-       ? [
-         { label: query },
-         ...addresses?.map((item: any) => ({
-           value: JSON.stringify(item),
-           label: item.display_name,
-         })),
-       ]
-       : formdata.pickup != ""
-         ? [{ label: formdata.pickup }]
-         : [], [query, addresses, formdata.pickup]);
- 
-   const optionsCitys2: any = useMemo(() =>
-     query1 != ""
-       ? [
-         { label: query1 },
-         ...addresses1?.map((item: any) => ({
-           value: JSON.stringify(item),
-           label: item.display_name,
-         })),
-       ]
-       : formdata.destination != ""
-         ? [{ label: formdata.destination }]
-         : [], [query1, addresses1, formdata.destination]); */
-
+  // ============================================
+  // Booking Type Options
+  // ============================================
   const bookingTypeOptions = useMemo(() => [
     { label: "Local", value: "local" },
     { label: "Web", value: "web" },
@@ -1301,26 +1191,9 @@ function Bookings() {
     }
 
     if (isEdit == true) {
-
-      // const payload = {
-      //     ...formdata,
-      //     pickupPoint,
-      //     destinationPoint,
-      //     coordinates: routeCoords,
-      //     status: bookings.find((i) => { i._id == formdata._id })?.driverId == formdata.driverId ? formdata.status : "allocated"
-      //   }
-      //   console.log("object", payload, updatedformdata);
-      //   return
       updateBooking({
         token: session?.accessToken,
-        // payload: {
-        //   ...formdata,
-        //   pickupPoint,
-        //   destinationPoint,
-        //   coordinates: routeCoords,
-        //   status: bookings.find((i) => { i._id == formdata._id })?.driverId == formdata.driverId ? formdata.status : "allocated"
-        // },
-        payload:{
+        payload: {
           ...updatedformdata
         }
       }).then((resp) => {
@@ -1914,9 +1787,6 @@ function Bookings() {
                   size="middle"
                   bordered
                   pagination={false}
-                  /*  rowClassName={(_, index) =>
-                       index % 2 === 1 ? "bg-[oklch(96.8%_0.007_247.896)]" : "bg-white"
-                     } */
                   rowClassName={(_, index) =>
                     `${"bg-white"
                     } hover:bg-[oklch(96.2%_0.044_156.743)] transition-colors duration-200`
@@ -1952,35 +1822,7 @@ function Bookings() {
         </>
       )}
 
-      {/* <div className="flex justify-between items-center px-4 py-2 mt-5 bg-[#00B56C]  shadow-sm">
-
-  <div className="flex items-center gap-4">
-        {[
-          { key: "today", label: "Today's Bookings", count: metadata?.today },
-          { key: "Allocated", label: "Pre Bookings", count: metadata?.pre },
-          { key: "Recent", label: "Recent Bookings", count: metadata?.recent },
-          { key: "Complete", label: "Completed", count: metadata?.complete },
-      { key: "cancelled", label: "Cancelled", count: metadata?.cancel },
-        ].map(({ key, label, count }) => (
-          <button
-            key={key}
-            onClick={() => setPeriod(period === key ? "" : key)}
-        className={`px-4 py-2 text-[15px] font-medium rounded-md flex items-center gap-2 transition-all duration-200 
-        ${period === key
-                ? "bg-white text-black shadow-md"
-                : "bg-transparent text-white hover:bg-white/20"
-              }`}
-          >
-            {label} ({count})
-          </button>
-        ))}
-      </div>
-
-
-  <div className="text-white font-semibold text-[15px] mr-8">
-    Total Bookings: {bookings.length}
-  </div>
-</div> */}
+  
 
       <div className="flex justify-between items-center px-4 py-2 mt-5 bg-[#00B56C] shadow-sm">
         {/* Left side: Filter buttons */}
@@ -2037,43 +1879,11 @@ function Bookings() {
 
 
 
+      {/* ============================================
+          Add Booking Modal Section
+          ============================================ */}
       {modalOpen && (
-        <>
-          {/* <div className="modal-overlay fixed inset-0 bg-black bg-opacity-50 z-[1000] flex items-center rounded-lg justify-center">
-            <div className={`bg-white  rounded-lg w-[100rem] max-h-[38rem] min-h-[38rem] `}>
-              <div className="flex items-center justify-between bg-green rounded-lg py-2 mb-2 rounded-sm">
-                <h2 className="text-white font-semibold text-lg px-4">
-                  {" "}
-                 Add Booking
-                </h2>
-                <button
-                  onClick={() => {
-                    setModalOpen(false);
-                    setFormData(defaultFormData);
-                    setisEdit(false);
-                    setAllowMultiBook(false)
-                    setSelectedDays([])
-                    setNumWeeks(1)
-                    setStartDate(new Date())
-                    setEndDate(addWeeks(new Date(), 1))
-                  }}
-                  aria-label="Close"
-                >
-                  <svg
-                    className="h-5 w-5 text-white mr-2"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path stroke="none" d="M0 0h24v24H0z" />
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </button>
-              </div> */}
+         <>
           <CustomModal
             title="Add Booking"
             color="bg-green"
@@ -2140,21 +1950,7 @@ function Bookings() {
                         <div className="grid grid-cols-1 md:grid-cols-7 gap-4  items-end">
 
 
-                          {/* <div className="col-span-1">
-                            <button
-                              onClick={handleMultiBooking}
-                              type="button"
-                              className="bg-[#00B56C] text-white hover:bg-[#028B4A] px-2 py-2 rounded-lg flex items-center space-x-2  justify-center"
-                            >
-                              <input
-                                type="checkbox"
-                                checked={allowMultiBook}
-                                readOnly
-                                className="form-checkbox h-4 w-4 text-white accent-white"
-                              />
-                              <span>Multi Bookings</span>
-                            </button>
-                          </div> */}
+                      
                           <div className="flex flex-wrap items-center gap-4 col-span-4 mb-4">
 
 
@@ -2434,25 +2230,6 @@ function Bookings() {
                         />
                       </div>
 
-                      {/* <div className={`col-span-1`}> </div>  */}
-
-
-
-                      {/*      <div className="col-span-2">
-                        <button
-                          onClick={handleMultiBooking}
-                          type="button"
-                          className="bg-[#00B56C] text-white hover:bg-[#028B4A] px-4 py-2 rounded-lg flex items-center space-x-2 w-full justify-center"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={allowMultiBook}
-                            readOnly
-                            className="form-checkbox h-4 w-4 text-white accent-white"
-                          />
-                          <span>Multi Bookings</span>
-                        </button>
-                      </div> */}
                     </div>
 
 
@@ -2591,14 +2368,7 @@ function Bookings() {
 
                     </div>
 
-                    {/* Third Row - Destination/Destination Notes */}
-                    {/* {["delivery", "destination"].includes(category) && (
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-                        
-                        </div>
-                      )} */}
-
-                    {/* <p className="mb-1">Customer Details</p> */}
+                 
                     {/* Fourth Row - Name/Contact/Email */}
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4">
 
@@ -2809,29 +2579,6 @@ function Bookings() {
                         />
                       </div>
                     </div>
-                    {/* Fifth Row - Vehicle/Driver */}
-                    {/*   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-                       
-                      </div> */}
-
-                    {/* Sixth Row - Special Request (full width) */}
-                    {/*        <div className="mb-4">
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                          Special Requirements
-                        </label>
-                        <textarea
-                          placeholder="Add Special Requirement"
-                          className="form-textarea w-full border rounded p-2 text-sm"
-                          rows={3}
-                          value={formdata.description}
-                          onChange={(e) =>
-                            setFormData((prev) => ({
-                              ...prev,
-                              description: e.target.value,
-                            }))
-                          }
-                        />
-                      </div> */}
 
                     {/* Seventh Row - Journey Type and Confirmation Email */}
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4">
@@ -2893,17 +2640,6 @@ function Bookings() {
                           </span>
                         </label>
                       </div>
-
-                      {/* <div className="flex justify-end col-span-2 my-auto">
-                        <button
-                          type="submit"
-                          className="bg-[#00B56C] text-white hover:bg-[#028B4A] h-[44px] w-full text-lg  px-4 py-2  rounded-lg ml-2"
-                        >
-                          Save
-                        </button>
-                      </div> */}
-
-
                     </div>
                     {/*    <div className="flex items-center col-span-1">
                           
@@ -3070,10 +2806,10 @@ function Bookings() {
       )}
 
 
+      {/* ============================================
+          Edit Modal Section
+          ============================================ */}
       {editModal && (
-        <>
-          {/*   <div className="modal-overlay fixed inset-0 bg-black bg-opacity-50 z-[1000] flex items-center rounded-lg justify-center">
-            <div className={`bg-white  rounded-lg w-[100rem] max-h-[32rem] min-h-[32rem] `}> */}
           <CustomModal
             title="View Job Details"
             color="bg-green"
@@ -3086,37 +2822,6 @@ function Bookings() {
             width="w-[80rem]"
             height="max-h-[42rem] min-h-[42rem]"
           >
-            {/*    <div className="flex items-center justify-between bg-green rounded-lg py-2 mb-2 rounded-sm"> 
-                <h2 className="text-white font-semibold text-lg px-4">
-                
-                  {" "}
-                 View Booking
-                </h2>
-                <button
-                  onClick={() => {
-                    setEditModal(false);
-                    setFormData(defaultFormData);
-                    setisEdit(false);
-                    setAllowMultiBook(false)
-              
-                  }}
-                  aria-label="Close"
-                >
-                  <svg
-                    className="h-5 w-5 text-white mr-2"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path stroke="none" d="M0 0h24v24H0z" />
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </button>
-              </div> */}
 
             <form onSubmit={handleSubmit}>
               <>
@@ -3134,9 +2839,6 @@ function Bookings() {
                     )}
                     {/* First Row - Date/Time/Booking Type */}
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end mb-4">
-                      {/* Pickup Date */}
-                      {/* Pickup Date */}
-                      {/*   {!allowMultiBook && ( */}
                       <div className="col-span-1 w-full">
                         <label
                           className={`block text-sm font-medium mb-1 text-gray-700`}
@@ -3202,7 +2904,7 @@ function Bookings() {
                         />
 
 
-                        {/* <TimePicker defaultValue={dayjs('12:08',  'HH:mm')} format='HH:mm' /> */}
+           
 
                       </div>
 
@@ -3759,10 +3461,6 @@ function Bookings() {
 
 
 
-                      {/*    <div className="flex items-center col-span-1">
-                          
-                        </div> */}
-                      {/* <div className="grid grid-cols-1 md:grid-cols-6 gap-3 "> */}
                       <div className="flex items-center  col-span-5">
                         <label className="inline-flex items-center">
                           <input
@@ -3802,57 +3500,7 @@ function Bookings() {
                           </span>
                         </label>
                       </div>
-                      {/* <div className="flex justify-end col-span-2">
-                  <button
-                    type="submit"
-                    className="bg-[#00B56C] mt-4 text-lg text-white px-4 py-2 w-[50%] rounded-lg ml-2"
-                  >
-                    Update
-                  </button>
-                </div>  */}
-                      {/*  <div className="flex justify-end col-span-1">
-                  <button
-                    type="submit"
-                    className="bg-[#00B56C] text-white hover:bg-[#028B4A] mt-4 text-lg  px-4 py-2 w-[50%] rounded-lg ml-2"
-                  >
-                 Update
-                  </button>
-                </div>  */}
-
-                      {/* <div className="flex justify-end col-span-1 my-auto">
-                  <button
-                    type="submit"
-                    className="bg-[#00B56C] text-white hover:bg-[#028B4A] h-[44px] w-full text-sm  px-4 py-2  rounded-lg ml-2"
-                  >
-                    Update
-                  </button>
-                </div>  */}
-                      {/* </div> */}
                     </div>
-                    {/*              <div className="grid grid-cols-1 md:grid-cols-1 gap-3 ">
-<div className="flex justify-end col-span-1">
-                  <button
-                    type="submit"
-                    className="bg-[#00B56C] mt-4 text-lg text-white px-4 py-1 w-[50%] rounded-lg ml-2"
-                  >
-                    Update
-                  </button>
-                </div> 
-                 </div> */}
-                    {/*                <div className="flex justify-end col-span-1">
- <div className=" col-span-1 my-auto">
-                  <button
-                    type="submit"
-                    className="bg-[#00B56C] text-white hover:bg-[#028B4A] h-[44px] w-full text-sm  px-4 py-2  rounded-lg ml-2 shadow-[0_0_5px_0_rgba(0,0,0,0.3)]"
-                  
-                  >
-                    Update
-                  </button>
-                </div> 
-               </div> */}
-
-
-                    {/*   </div> */}
                   </div>
                   <div className="w-[30rem] h-[33rem]">
                     {typeof window !== "undefined" &&
@@ -3973,14 +3621,6 @@ function Bookings() {
                           )}
                         </div>
                       )}
-                    {/* <div className="flex justify-end">
-                  <button
-                    type="submit"
-                    className="bg-[#00B56C] mt-4 text-white px-8 py-2 rounded-lg ml-2"
-                  >
-                    {isEdit ? "Update" : "Save"}
-                  </button>
-                </div> */}
                     <div className="grid md:grid-cols-6 gap-3 mt-6 mx-4">
                       <div className=" col-span-3">
                         <div className=" col-span-1 my-auto">
@@ -4012,44 +3652,16 @@ function Bookings() {
                   </div>
                 </div>
               </>
-              {/*   <div className="flex justify-end">
-                  <button
-                    type="submit"
-                    className="bg-[#00B56C] text-white px-8 py-2 rounded-lg ml-2"
-                  >
-                    {isEdit ? "Update" : "Save"}
-                  </button>
-                </div> */}
+             
             </form>
-            {/*  </div>
-          </div> */}
+            
           </CustomModal>
-        </>
+     
       )}
 
-       {/* {openModal && (
-        <CustomModal
-          title="Audit Trial Report"
-          color="bg-[#00B56C]"
-          width="w-[80vh]"
-          height="h-[90vh]"
-          onClose={() => setOpenModal(false)}
-        >
-          <iframe
-            src={`data:application/pdf;base64,${pdfBase64}`}
-            className="w-full h-[80vh] border"
-          />
-        </CustomModal>
-      )} */}
-    {/*   {openModal && (
-     
-          <iframe
-            src={`data:application/pdf;base64,${pdfBase64}`}
-            className="w-full h-full border"
-          />
-  
-      )} */}
-
+      {/* ============================================
+          Delete Modal Section
+          ============================================ */}
       {deleteModal && (
         <CustomModal
           title="Delete Booking"
@@ -4082,6 +3694,9 @@ function Bookings() {
       )}
 
 
+      {/* ============================================
+          Dispatch Modal Section
+          ============================================ */}
       {dispatchModal && (
         <CustomModal
           title="Dispatch Booking"
@@ -4148,6 +3763,9 @@ function Bookings() {
       )}
 
 
+      {/* ============================================
+          Cancel Modal Section
+          ============================================ */}
       {cancelModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center !z-[9999]">
           <div className="bg-white rounded-lg shadow-xl w-[400px]">
@@ -4218,6 +3836,9 @@ function Bookings() {
         </div>
       )}
 
+      {/* ============================================
+          View Modal Section
+          ============================================ */}
       {viewModal && (
         <CustomModal
           title="View Booking Details"
@@ -4469,66 +4090,6 @@ function Bookings() {
                 </div>
 
                 {/* Image and Signature Section - Only show if status is Complete */}
-                {/*  {bookingUpdate?.status === "Complete" && (
-                    <div className="mb-4">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      
-                        {bookingUpdate?.image && (
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                              Booking Image
-                            </label>
-                            <div className="border rounded-lg p-3 bg-gray-50">
-                          
-                             
-                              
-                              <Image
-                                src={bookingUpdate.image[0]}
-                                alt="Booking Image"
-                                width={400}
-                                height={192}
-                                className="w-full h-48 object-cover rounded-lg border"
-                                unoptimized={true}                                
-                              />
-                              <div className="hidden text-center text-gray-500 py-8">
-                                <p>Image not available</p>
-                                <p className="text-xs mt-2">URL: {bookingUpdate.image[0]}</p>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                       
-                        {bookingUpdate?.signature && (
-                          <div>
-                            <label className="block text-sm font-medium text-gray-700 mb-2">
-                              Customer Signature
-                            </label>
-                            <div className="border rounded-lg p-3 bg-gray-50">
-                             
-                              <div className="mb-2 text-xs text-gray-600">
-                                <p>Signature URL: {bookingUpdate.signature}</p>
-                                <p>Signature Type: {typeof bookingUpdate.signature}</p>
-                              </div>
-                              
-                              <Image
-                                src={bookingUpdate.signature}
-                                alt="Customer Signature"
-                                width={400}
-                                height={192}
-                                className="w-full h-48 object-contain rounded-lg border bg-white"
-                                unoptimized={true}                              
-                              />
-                              <div className="hidden text-center text-gray-500 py-8">
-                                <p>Signature not available</p>
-                                <p className="text-xs mt-2">URL: {bookingUpdate.signature}</p>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )} */}
                 {bookingUpdate?.status === "complete" && (
                   <>
                     {/* Attachment preview modal (Material UI like the camera module) */}
@@ -4561,7 +4122,6 @@ function Bookings() {
                               position: "relative",
                               display: "inline-block",
                               bgcolor: "black",
-                              /*  borderRadius: "18px", */
                               boxShadow: "0 20px 45px rgba(0,0,0,0.35)",
                               overflow: "visible",
                             }}
@@ -4628,7 +4188,6 @@ function Bookings() {
                               }}
                               className="inline-flex items-center gap-2 px-3 py-1.5 mt-4 rounded-md border border-[#00B56C] border-opacity-20  text-[#00B56C]  text-xs font-semibold bg-[#00B56C] bg-opacity-10    transition"
                             >
-                              {/* <span className="w-1.5 h-1.5 rounded-full bg-[#00B56C] "></span> */}
                               {attachment.label}
                             </button>
                           ))}
@@ -4764,93 +4323,12 @@ function Bookings() {
               </div>
             </div>
           </div>
-          {/* </div> */}
         </CustomModal>
       )}
-
-      {/*  {recoverModal && (
-        <CustomModal
-          title="Recover Driver"
-          color="bg-green"
-          onClose={() => {
-            setRecoverModal(false);
-            setRecoverDriver(null);
-            setRecoverSelectedDriver(null);
-            setRecoverSelectedVehicle(null);
-          }}
-          width="w-[500px]"
-          height="max-h-[13rem] min-h-[13rem]"
-          footer={
-            <button
-              onClick={async () => {
-                if (!recoverSelectedDriver) {
-                  toast.error("Select driver");
-                  return;
-                }
-
-                const bookingId = recoverDriver?.bookingId || recoverDriver?._id;
-                if (!bookingId) {
-                  toast.error("Missing booking reference");
-                  return;
-                }
-
-                try {
-                  const resp = await RecoverBooking({
-                    token: session?.accessToken as string,
-                    payload: {
-                      id: bookingId,
-                      bookingId,
-                      driverId: recoverSelectedDriver,
-                    },
-                  });
-
-                  if (resp?.success) {
-                    toast.success(resp?.message || "Recovered successfully");
-                    setRecoverModal(false);
-                    setRecoverDriver(null);
-                    setRecoverSelectedDriver(null);
-                    getBookings();
-                    getdriverData();
-                  } else {
-                    toast.error(resp?.message || "Failed to recover");
-                  }
-                } catch (e) {
-                  toast.error("Failed to recover");
-                }
-              }}
-              className="bg-[#00B56C] text-white px-6 py-2 rounded-lg "
-            >
-              Update
-            </button>
-          }
-        >
-          <div className="space-y-3">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Driver</label>
-              <Select
-                options={driverOptions}
-                onChange={(e:any) => setRecoverSelectedDriver(e?.value)}
-                placeholder="Select driver"
-                className="text-sm"
-                isSearchable
-                isClearable
-                styles={{
-                 menuList: (provided) => ({
-            ...provided,
-            maxHeight: driverOptions && driverOptions.length > 3 ? '110px' : 'auto',
-            overflowY: driverOptions && driverOptions.length > 3 ? 'auto' : 'visible',
-        }),
-									}}
-              />
-            </div>
-       
-          </div>
-        </CustomModal>
-      )} */}
 
       <Toaster position="top-center" reverseOrder={false} />
     </div>
   );
 }
-// Export memoized component for better performance
+
 export default memo(Bookings);
