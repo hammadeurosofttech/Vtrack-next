@@ -180,6 +180,10 @@ const AdvanceSearch = () => {
   const [query, setQuery] = useState("");
   const [query1, setQuery1] = useState("");
 
+  // ============================================
+  // Service Options
+  // ============================================
+
   // FitRouteBounds component
   const FitRouteBounds = memo(() => {
     const map = useMap();
@@ -195,14 +199,16 @@ const AdvanceSearch = () => {
     }, [map, routeCoords, formdata?.coordinates]);
     return null;
   });
-  const serviceOptions =  [
-      { value: "engineering", label: "Engineering", timer: 30 },
-      { value: "support", label: "Support", timer: 20 },
-      { value: "IT", label: "IT", timer: 40 },
-      { value: "cleaning", label: "Cleaning", timer: 40 },
-    ]
+  const serviceOptions = [
+    { value: "engineering", label: "Engineering", timer: 30 },
+    { value: "support", label: "Support", timer: 20 },
+    { value: "IT", label: "IT", timer: 40 },
+    { value: "cleaning", label: "Cleaning", timer: 40 },
+  ];
 
-  // Fetch bookings on load
+  // ============================================
+  // Fetch Bookings
+  // ============================================
   const getBookings = useCallback(() => {
     if (!session?.accessToken || !session?.clientId) return;
 
@@ -213,7 +219,6 @@ const AdvanceSearch = () => {
     })
       .then((resp: any) => {
         if (resp?.success) {
-          // Filter out bookings where multiBooking is true
           const filtered = resp.data.filter(
             (booking: any) => booking.multiBooking !== true
           );
@@ -240,7 +245,9 @@ const AdvanceSearch = () => {
     }
   }, [session?.accessToken, session?.clientId]);
 
-  // Fetch vehicles
+  // ============================================
+  // Fetch Vehicles
+  // ============================================
   const vehicleListData = useCallback(async () => {
     if (!session?.accessToken) return;
 
@@ -267,7 +274,9 @@ const AdvanceSearch = () => {
     }
   }, [session?.accessToken, session?.clientId, session?.userId, session?.userRole]);
 
-  // Fetch drivers
+  // ============================================
+  // Fetch Drivers
+  // ============================================
   const getdriverData = useCallback(async () => {
     if (!session?.accessToken || !session?.clientId) return;
 
@@ -289,7 +298,9 @@ const AdvanceSearch = () => {
     );
   }, [session?.accessToken, session?.clientId]);
 
-  // Handle route fetching
+  // ============================================
+  // Route Calculation
+  // ============================================
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       const getroutes = async () => {
@@ -327,7 +338,9 @@ const AdvanceSearch = () => {
     return () => clearTimeout(timeoutId);
   }, [pickupPoint, destinationPoint]);
 
-  // Search function
+  // ============================================
+  // Search & Filter Functions
+  // ============================================
   const handleSearch = useCallback(() => {
     let filtered = [...bookings];
 
@@ -373,16 +386,14 @@ const AdvanceSearch = () => {
       );
     }
     if (searchFilters.dateFrom && searchFilters.dateTo) {
-        console.log("a");
-    filtered = filtered.filter((b) => {
+      filtered = filtered.filter((b) => {
         const bookingDate = moment(b.date);
-console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFilters.dateFrom), "day"), "to ", bookingDate.isSameOrAfter(moment(searchFilters.dateTo), "day"));
         return (
-            bookingDate.isSameOrBefore(moment(searchFilters.dateFrom), "day") &&
-            bookingDate.isSameOrAfter(moment(searchFilters.dateTo), "day")
+          bookingDate.isSameOrBefore(moment(searchFilters.dateFrom), "day") &&
+          bookingDate.isSameOrAfter(moment(searchFilters.dateTo), "day")
         );
-    });
-}
+      });
+    }
     else if (searchFilters.dateFrom) {
       filtered = filtered.filter((b) => {
         const bookingDate = moment(b.date);
@@ -403,7 +414,6 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
     setCurrentPage(1);
   }, [bookings, searchFilters]);
 
-  // Clear filters
   const handleClearFilters = useCallback(() => {
     setSearchFilters({
       refNo: "",
@@ -424,7 +434,9 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
     setCurrentPage(1);
   }, [bookings]);
 
-  // Menu items for context menu
+  // ============================================
+  // Context Menu Items
+  // ============================================
   const menuItems = useMemo(() => [
     {
       key: "view",
@@ -458,7 +470,9 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
     },
   ], [bookingUpdate]);
 
-  // Handle update booking
+  // ============================================
+  // Update Booking Handler
+  // ============================================
   const handleUpdateBooking = useCallback((e?: React.FormEvent) => {
     e?.preventDefault();
     if (!session?.accessToken) return;
@@ -502,7 +516,9 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
     });
   }, [formdata, pickupPoint, destinationPoint, routeCoords, session?.accessToken, getBookings, bookings]);
 
-  // Handle input changes
+  // ============================================
+  // Input Change Handlers
+  // ============================================
   const handleInputChangeDriver = useCallback((e: any) => {
     if (e?.value) {
       let vehicle: string | undefined = vehicleList.find(
@@ -555,14 +571,18 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
 };
 
 
-  // Close menu on click outside
+  // ============================================
+  // Close Menu on Click Outside
+  // ============================================
   useEffect(() => {
     const handleClick = () => setMenuVisible(false);
     document.addEventListener("click", handleClick);
     return () => document.removeEventListener("click", handleClick);
   }, []);
 
-  // Table columns
+  // ============================================
+  // Table Columns
+  // ============================================
   const columns = useMemo(
     () => [
       {
@@ -768,7 +788,9 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
     []
   );
 
+  // ============================================
   // Pagination
+  // ============================================
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     const end = start + pageSize;
@@ -802,7 +824,9 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
     { label: "Outstation", value: "outstation" },
   ];
 
-  // Handle address search for edit modal
+  // ============================================
+  // Address Search for Edit Modal
+  // ============================================
   const handleAddressSearch = useCallback(
     async (searchTerm: string, type: "pickup" | "destination") => {
       if (!searchTerm || searchTerm.length < 3) {
@@ -1297,11 +1321,6 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
 
         {/* Lower Section - Table */}
         <div className="bg-white p-3 rounded-lg shadow-[0_0_5px_0_rgba(0,0,0,0.3)] flex-1 flex flex-col overflow-hidden  w-full">
-          {/* <div className="mb-2 flex-shrink-0">
-            <p className="text-sm text-gray-600">
-              Total Results: {filteredBookings.length}
-            </p>
-          </div> */}
           <div className="flex-1 overflow-hidden min-h-[346px] w-full">
             <div className="h-full overflow-auto">
               <Table
@@ -1325,9 +1344,6 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
                     setMenuVisible(true);
                   },
                 })}
-                /* rowClassName={(_, index) =>
-                  index % 2 === 1 ? "bg-[oklch(96.8%_0.007_247.896)]" : "bg-white"
-                } */
                 rowClassName={(_, index) =>
     `${
       "bg-white"
@@ -1375,7 +1391,9 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
         </div>
       </div>
 
-      {/* Edit Modal */}
+      {/* ============================================
+          Edit Modal Section
+          ============================================ */}
       {editModal && (
         <CustomModal
           title="Edit Booking Details"
@@ -1817,22 +1835,12 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
                     </label>
                   </div>
 
-                {/*   <div className="flex justify-end col-span-1 my-auto">
-                    <button
-                      type="submit"
-                      className="bg-[#00B56C] text-white hover:bg-[#028B4A] h-[44px] w-full text-sm px-4 py-2 rounded-lg"
-                    >
-                      Update
-                    </button>
-                  </div> */}
-                  
                 </div>
                   <div className="flex justify-end col-span-1">
  <div className=" col-span-1">
                   <button
                     type="submit"
                     className="bg-[#00B56C] text-white hover:bg-[#028B4A] h-[44px] w-full text-sm  px-4 py-2  rounded-lg ml-2 shadow-[0_0_5px_0_rgba(0,0,0,0.3)]"
-                   /*  className="px-4 py-1.5 text-sm  font-popins text-white rounded-md hover:bg-[#028B4A] transition-colors bg-[#00B56C] shadow-[0_0_5px_0_rgba(0,0,0,0.3)]" */
                   >
                     Update
                   </button>
@@ -1840,7 +1848,6 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
                </div>
 </div>
                 {/* Map Section */}
-               {/*  {(pickupPoint?.lat || destinationPoint?.lat || formdata?.coordinates?.length > 0) && ( */}
                   <div className="mb-4 w-[30rem] h-[37rem]" style={{ position: "relative" }}>
                     {typeof window !== "undefined" && mapcenter?.lat !== null && (
                       <div className="relative bg-white border rounded-md border-black w-full max-h-[37rem] min-h-[37rem] h-[37rem]">
@@ -1948,14 +1955,14 @@ console.log("bookingDate",bookingDate,bookingDate.isSameOrBefore(moment(searchFi
                       </div>
                     )}
                   </div>
-               {/*  )} */}
-              
             </div>
           </form>
         </CustomModal>
       )}
 
-      {/* View Modal */}
+      {/* ============================================
+          View Modal Section
+          ============================================ */}
       {viewModal && selectedBooking && (
         <CustomModal
           title="View Booking Details"
